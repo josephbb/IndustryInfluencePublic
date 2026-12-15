@@ -1,0 +1,692 @@
+% supplementary.tex
+% Supplement.tex  (SUPPLEMENT)
+\documentclass[11pt]{article}
+
+\input{artifacts/artifacts-macros.tex}
+\input{artifacts/synthetic-data-warning.tex}
+
+\usepackage{graphicx,amsmath,amssymb,booktabs}
+\usepackage{scicite}
+\usepackage{xcolor}
+\usepackage{xr-hyper}                       
+\usepackage[
+    style=numeric-comp, 
+    sorting=none, 
+    backend=biber
+]{biblatex}                                 
+\usepackage[hidelinks]{hyperref}   
+\usepackage{cleveref}
+
+% --- Bibliography Resources ---
+\addbibresource{scibib.bib}
+\addbibresource{references.bib}
+
+% ---- S-prefixed numbering (Figures/Tables/Equations/Sections) ----
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thesection}{S\arabic{section}}
+
+\setcounter{secnumdepth}{3}
+
+\title{Supplementary Materials for: \\ \emph{Industry Influence in High-Profile Social Media Research}}
+\author{
+  Joseph Bak-Coleman$^{1,2,3,4,5\ast}$, Jevin West$^{6,7}$,\\
+  Cailin O'Connor$^{8,9}$, and Carl T. Bergstrom$^{1,2,7}$ \\
+  \vspace{2mm} \\
+  \small $^1$Department of Biology, University of Washington, Seattle, WA, USA \\
+  \small $^2$Santa Fe Institute, Santa Fe, NM, USA \\
+  \small $^3$Centre for the Advanced Study of Collective Behavior, University of Konstanz, Germany \\
+  \small $^4$Department of Collective Behavior, Max Planck Institute of Animal Behavior, Germany \\
+  \small $^5$Berkman Klein Center, Harvard University, Cambridge, MA, USA \\
+  \small $^6$Information School, University of Washington, Seattle, WA, USA \\
+  \small $^7$Center for an Informed Public, University of Washington, Seattle, WA, USA \\
+  \small $^8$Department of Logic and Philosophy of Science, UC Irvine, Irvine, CA, USA \\
+  \small $^9$Center for Socially Engaged Philosophy, UC Irvine, Irvine, CA, USA \\
+  \vspace{2mm} \\
+  \small $^\ast$To whom correspondence should be addressed; E-mail: \texttt{jbakcoleman@gmail.com}
+}
+\date{}
+
+
+\begin{document}
+\maketitle
+\syntheticDataWarning
+
+\section{Data Collection}
+\label{DataCollection}
+We define high-profile journals as \textit{Nature}, \textit{PNAS}, and \textit{Science}, alongside their typical transfer journals of \textit{PNAS Nexus}, \textit{Science Advances}, \textit{Nature Communications}, and \textit{Nature Human Behavior}. We focus on these journals as they are interdisciplinary and high profile, such that they would be read more broadly than high-profile journals within a given discipline. 
+
+We queried OpenAlex on November 6th, 2025 using for all papers published after 2010 containing \textit{``social media OR WhatsApp OR Instagram OR Facebook OR Youtube OR Linkedin OR Twitter''} \cite{Priem2022OpenAlex}. We also limited our search to records labeled by OpenAlex as ``articles''.  This limits our corpus to papers either about one of the four firms' products or about the domain in which these products compete (i.e., social media).  In total this identified \dataProcessingInitialcorpussize{} candidate papers. We then removed incomplete records that lacked authors, affiliations, or referenced works. This filtering was necessary as each of the observables were required for our analysis and it filtered some news, comments and other informal records. This left \dataProcessingCleanedcorpussize{} candidate records. 
+
+However, this remaining corpus contained a mixture of research that was about social media as well as work that merely mentioned it in passing or leveraged it to address other questions. To eliminate off-topic research, we constructed a bibliographic coupling network. From this, we we extracted the $K$-Truss, which is a relaxation of $K$-cliques that identifies the maximal subgraph such that all remaining nodes are a part of $K-2$ closed triangles (here, $K=4$). For each of these remaining records, we manually examined the PDF versions of the manuscripts to check competing interests statements, funding statements and acknowledgments for indications of disclosable interests to Meta, Google, Twitter, Microsoft or related entities (e.g. DeepMind, Jigsaw). 
+
+\section{Disclosable Interest Identification}
+\label{DIIdentification} 
+
+From our corpus, we extracted all of the unique authors to form our dataset of \authorMetricsUniqueauthors{} authors. For each author, we began by checking for prior employment. To do so, we examined OpenAlex records for years in which they published with an affiliation to one of our four firms. As OpenAlex occasionally produces affiliation false-positives, we eliminated any authors for which an affiliation was identified in only a single year. This is a conservative choice intended to reduce false positives, potentially at the cost of false negatives. Finally, we manually examined remaining authors to ensure they were indeed formally affiliated with the firm at some point in time. We note that our employment method many miss some authors who were employed but did not publish, or only published within a single year. 
+
+Next we extended our employment disclosable interests for Meta specifically, as they offer a fellowship which generally includes two-year stipend received by individuals rather than as research funding. To do so, we extracted all of the names from past fellows on Meta's research blog\footnote{\url{https://research.facebook.com/fellows/}}. We matched the listed names to records for OpenAlex, and included the two years after the announcement year given the typical duration of the fellowship. 
+
+To identify prior collaboration, we queried OpenAlex for all publications with an institution affiliated with our firms. For Google, this included Google, Deepmind, and Alphabet. For Meta, this included Facebook as well as ``Menlo School'' which is a a private high school we identified as the frequently recorded affiliation for Meta employees. The actual Menlo School, is a high school and has produced very few research publications. For Microsoft we included Microsoft,  Microsoft Research and OpenAI with whom they have a significant financial association. Twitter was only listed in OpenAlex as Twitter. 
+
+To ensure collaborations were relevant to social media and reduce false positives, we limited this search to industry co-authored papers matching our corpus search string above. A collaboration disclosable interest was defined as being a co-author on any of these industry co-authored papers.  Our definition here is conservative as well, excluding informal collaboration, advisory roles, or any other form of collaboration that did not produce academic research. 
+
+We identified funding in two distinct ways. First, we queried OpenAlex for all research identifying one of our four firms as a funder. We excluded any paper with more than 10 authors, to avoid megastudies leading to many assignments of disclosable interests. However, funding links on OpenAlex are per-paper, not per-author. As such, we manually reviewed all funding ties to ensure authors identified in our dataset were not tied to their co-authors sources of funding. To do so, we first checked the funding statements to see if the author was explicitly (e.g. ``[Author] is grateful for funding from [company]'') or implicitly (e.g. ``We are grateful for funding from [company]''). When there was uncertainty, we examined third sources (C.V.'s, author websites) to ascertain if they received funding from that company, in that time-frame. We excluded any cases which we could not verify, or for which the funding was clearly received by a co-author. For each funding disclosable interest identified in this manner, we counted the year before publication and the year of publication to account for the time in which the research was being conducted. 
+
+We extended these funding disclosable interests by matching authors in our database to publicly available funding awards from Google\footnote{\url{https://research.google/programs-and-events/google-academic-research-awards/google-academic-research-award-program-recipients/}} and Meta's RFPs \footnote{\url{https://research.facebook.com/blog/}}. Here, we included the year awarded and the subsequent year to allow for project duration. Although projects may last longer than a year, we chose this as a conservative estimate of project duration. We note that X and Microsoft do not have available information on similar RFPs, such that our estimate of overall funding influence is a floor, not a ceiling. Moreover, it is unclear how many gifts were given from companies not through publicly disclosed RFPs. Table \ref{ditotals} displays the number of unique authors and unique author-company-year combinations for each of our three categories of disclosable interests. 
+
+For editors, it was tractable to supplement our identification with manual review of each of their CVs or personal websites, when available. From each editor's CV, we identified indications of funding from each of our four firms. We did not extract collaboration or prior employment, and leveraged our general approach to identify these ties among editors. 
+
+% We evaluate the c of our detection method in two ways. First, we examine the fraction of ties that we likely missed by leveraging our manual review of Editor's CVs. As noted in the main text, we estimate that only \editormissingMean{}\% [95\% C.R. \editormissingLow{}, \editormissingHigh{}] of funding-year-company combinations are obtained by our approach. This is a key limitation of our study, as it is fundamentally difficult to estimate competing interests that do not produce a public record. Similarly, we may miss employment and collaborations that did not produce research. 
+
+\subsection{Conservative approach to estimation}
+\label{ConservativeEstim}
+Our goal throughout is to anchor our analysis in ties that can be identified with a high degree of certainty.  Additionally, our reliance on public data inherently limits our ability to detect ties to industry. Below we provided a short list of ways in which either the constrains of our design or our design choices were intended to produce a conservative estimate. 
+
+\begin{itemize}
+    \item{Employment}
+        \begin{itemize}
+            \item Identified employment solely through publication with affiliation, excluding non-publishing employees.
+            \item We did not assume continued employment between years in which authors published while affiliated with industry. 
+            \item Manually verified employment of those remaining. 
+        \end{itemize}
+    \item{Funding}
+        \begin{itemize}
+            \item We relied on conservative assumptions regarding funding duration. 
+            \item We were unable to obtain data on RFPs from Microsoft and X, limiting our detection of funding. 
+            \item We were unable to identify any funding not disclosed through the remaining firm's announcements. 
+            \item For funding identified through the literature, we manually verified the recipients. 
+            \item As it was tractable, we manually verified funding using CVs for reviewers and editors. 
+            \item We did not ``double count'' employment as funding, even though companies provide resources for employees. 
+            \item We also did not not ``double count'' resources provided during collaboration as funding.
+            \item We additionally excluded megastudies, which may have lead to inflated numbers of authors tied to industry. 
+            \item We chose not to include funding from charities run by individuals or organizations with close ties to social media firms. 
+        \end{itemize}
+    \item{Collaboration}
+        \begin{itemize}
+            \item We assumed a conservative duration for collaborations, except in the case of the 2020 US election collaboration with Meta for which the start date is a matter of public record.
+            \item We limited collaboration to those matching search terms related to social media, ignoring collaboration that may have been about other topics. 
+            \item We did not attempt to identify informal roles, such as membership on advisory boards. 
+        \end{itemize}
+        
+    \item{Misc.}
+        \begin{itemize}
+            \item We limited our analysis to scientific articles, excluding other forms of scientific communication. 
+            \item We estimated independence in peer review with just two reviewers, as three or more would lead to higher estimates of saturation. 
+
+            \item We used weakly informative priors throughout the analysis and simple statistical models to avoid analytic choices influencing results. 
+        \end{itemize}
+\end{itemize}
+
+
+
+\section{Analysis}
+Our analysis largely links detected disclosable ties to the literature, authors and editors. Our intent in doing so is to provide a description of the rates at which disclosable ties occur, the patterns of industry investment in authors, relative impact of papers, and some trends over time. We note that each of these are purely descriptive, and not meant to test any specific hypothesis. We use statistical models throughout to quantify our descriptive uncertainty, but do not leverage them to develop evidence for or against any specific model (e.g., a null). 
+
+We present 95\% credible regions throughout, but note that discerning whether they include or exclude any given parameter (say, zero) is not a goal of our analyses. Indeed, the choice of 95\% is arbitrary to ensure broad coverage of uncertainty and ease understanding for readers unfamiliar with Bayesian models. The primary reason for leveraging description rather than hypothesis testing is that there are no coherent nulls to be found in our empirical questions. 
+
+For example, there is no anticipated null rate at which papers would have ties to industry---we know \textit{a priori} it is not 0\%, nor is it 100\%. Similarly, with trends over time there is no reason to believe that norms surrounding disclosure will remain static. An alternative to hypothesis testing would be evaluating the plausibility of competing (perhaps causal) models, however we do not examine causality here as we lack data to ask even basic causal questions, such as the motivating factors for failing to disclose a tie to industry. 
+
+\subsection{Literature}
+\label{Literature}
+For each paper in our corpus we began by checking whether any author was employed by the company, resulting in a binary variable indicating industry (co-)authorship. This was repeated for the manually annotated rates of competing interests disclosure (Disclosed), as well as the rates at which company ties could be identified elsewhere in the paper (Identifiable). Next, for each paper we examined whether any disclosable interest existed in our dataset, for any author, within each respective journal's policy for recency. The resultant binary vector provided our estimate of ``found'' reported in the main text. Finally, we categorized any papers for which any of the above vectors were true has having ``any'' disclosable tie. For each, we calculated the percentage and associated credible region using Bayesian binomial estimation (See \ref{stats:binom-estim}). To evaluate norms over time, we leveraged a Bayesian binomial regression, as described in \ref{stats:normsPapers}. 
+
+We then noted for each paper the distinct types of competing interests that arose from authors: Employment, Collaboration or Funding. Here too, we constructed binary vectors and estimated the percentage of each type, as well as their associated credible regions, using Bayesian Binomial estimation. Next, we gathered data from Altmetrics using the DOI for each paper provided by OpenAlex. For simplicity and to minimize our assumptions made, we simply used an empirical Bayesian Negative Binomial regression with a single predictor indicating the presence of a tie to industry (See Section \ref{paperImpactModel}).
+
+\subsection{Authors}
+\label{Authors}
+Our author analysis is similar our analysis of literature, however we map the presence of disclosable ties to authors alone. We begin by simply calculating the proportion of authors with a tie to industry, quantifying our uncertainty using binomial estimation as elsewhere (See Sec. \ref{stats:binom-estim}). This is repeated based to evaluate other questions, such as the nature of the tie or the company to which authors are tied. 
+
+We then calculate the total industry engagement for each author by simplifying our data-frame to columns for author, company, year, and type and de-duplicating. This results in a count of the number of years in which a given author received support, of a given form, from a given company. For example, 3 years of funding with Meta alongside 2 years of collaboration with Microsoft would yield 5 years---even if those years overlapped. We used this distribution across authors to calculate the Gini coefficient and produce the curve seen in the main text. We estimate average company years using Bayesian methods for a Negative Binomial Distribution (See Sec. \ref{YearsEstimation})
+
+We also use this per-author measure as a predictor in a Bayesian Binomial regression to estimate whether authors with more support from industry are more likely to disclose those ties (See Sec. \ref{logisticAuthorNorms}). We estimate the marginal change over ten years of industry funding, reported in the paper, by subtracting the posterior predictive distribution calculated at ten years from the value at one year. Finally, for each author we count the number of papers they are associated with in our corpus, and use that as input to a logistic regression with the probability of any disclosable tie as a predictor (See Sec. \ref{LogisticRegressionPaperCount})
+
+
+\subsection{Editors and Reviewers}
+\label{EditorsAndReviewers}
+We began by manual review of editor's CVs, noting years in which they received funding from or were employed by technology companies. We then matched editors to their OpenAlex IDs, and performed our usual check of disclosable interests described above. This produced a dataset for each editor of the years in which they were funded, employed, or collaborated with industry. We characterized the percent of editors as with authors using Binomial estimation (See Sec. \ref{stats:binom-estim}). We then repeated the process for papers edited, using Multinational estimation to account for the combinatorial possibilities of authors and editors having competing interests (SI Sec. \ref{MultinomialEstim}). We leveraged the same approach to identify reviewer disclosable interests. 
+
+\subsection{Topical Bias}
+\label{TopicalBias}
+To evaluate topical bias, we constructed the bibliographic coupling network defining and edge weight between two papers ($w_{ij}$)  as: 
+
+\begin{align*}
+w_{ij} &= \frac{|r_i \cap r_j|}{\sqrt{|r_i| \cdot |r_j|}} \\
+\intertext{where:}
+|r_i \cap r_j| &= \text{count of shared references between paper } i \text{ and paper } j \\
+|r_i|, |r_j| &= \text{count of references for paper } i \text{ and paper } j \text{ respectively}
+\end{align*}\\
+
+From there we kept the $K=4$ K-Truss, as in our identification of the core corpus. Next, we applied Louvain community detection in NetworkX using a resolution of 1.0, a threshold of 0.0, and a random seed of 42 (used for all seeds) \cite{hagberg2007exploring}. This yielded our five communities. Taking the count of industry-tied paper in each community, we estimated their proportion and associated uncertainty using  hierarchical Binomial estimation (See \ref{HBE}). 
+
+To identify topics, we took the abstracts from each paper and removed english stop words using Scikit-learn \cite{scikit-learn}. We also included ``abstract'', ``social'', and ``media''. For supervised topic learning, we used BERTopic \cite{grootendorst2022bertopic}. Our custom stopwords were fed into  CountVectorizer, with $n$-grams up to trigrams. We additionally used a class-based Term Frequency-Inverse Document Frequency transformer to generate distinguishing words associated with each topic. 
+
+Given the somewhat opaque nature of BERTopic, we supplemented this approach with a more traditional NLP analysis. Our goal was to use the simplest analysis possible, as a point of comparison to evaluate robustness. We restricted this analysis to the two communities which differed in abudnance of industry-connected research. We lemmatized abstracts, removing non-alphabetic characters and the same stopwords as above. We used sci-kit learn's TfidfVectorizer with up to trigrams for each of the two communities. We subtracted the feature vectors and identified top terms that differed in frequency most across the two communities. Results can be seen in figure \ref{fig:suppWordBias}. 
+
+Finally, for estimating impact we relied on the same model as used for the literature (SI Sec. \ref{paperImpactModel}). Outcomes are listed as tables below (SI Table \ref{tab:altmetricSummaryCommunity}-\ref{tab:WikipediaImpactCommunity}). Posterior predictive distributions are shown in figure \ref{impactPostPredictiveCommunity}. 
+
+
+\subsection{Statistical Models}
+
+All models were fit using the No-U-Turn-Sampler (NUTS) in PYMC 5.25.1 \cite{PYMC}. We used 2000 tuning steps, and 2000 draws for four chains, with ``adapt delta'' set to .95, leaving all remaining arguments as defaults unless otherwise noted. We ensured that $\hat{r}\approx1.0$ for all critical parameters and checked for sufficient samples to support inference in the ESS Bulk and Tail, which are reported below. Additional model-specific validation is noted where relevant in the model descriptions. 
+
+\subsubsection{Binomial Estimation}
+\label{stats:binom-estim}
+Many of our figures involves assignment of a credible region given a binomially distributed variable, such as the number of papers with disclosable interests out of all papers. We use the simplest possible model to estimate the probability, $\theta$:  
+
+\begin{align*}
+\theta &\sim \mathrm{Beta}(2,2)\\
+K &\sim \mathrm{Binomial}\!(N,\;\theta) \\
+\end{align*}
+
+Here, $N$ and $K$ are set by data. We use the same weakly informative, generic Beta prior for all estimation of binomial data, unless otherwise indicated. 
+
+
+\subsubsection{Norms Over Time}
+\label{stats:normsPapers}
+To model norms over time, we used a binomial regression with a logit link function such that: 
+
+\begin{align*}
+\alpha &\sim \text{Normal}(0, 1) \\
+\beta  &\sim \text{Normal}(0, 1) \\[6pt]
+\text{logit}(p_i) &= \alpha + \beta\, t_{c,i} \\[6pt]
+y_i &\sim \text{Binomial}\!\left(N_i,\, p_i\right),
+\end{align*}
+
+Where $i$ indicates the observation across years, $t_c$ is time (in years, centered), $N_i$ is the number of disclosed papers in a given year out of out of $K_i$. We used weakly informative, generic priors for the intercept ($\alpha$) and the effect of time $\beta$. There were no divergent transitions, and the posterior predictive fit visually conformed with the raw rates, as seen in the main text figure. A table of relevant coefficients can be found below (Table \ref{tab:disclosure_trend_paper}).
+
+\subsubsection{Paper Impact}
+\label{paperImpactModel}
+To model paper impact, we use a negative Binomial regression. We use weakly informative generic priors, allowing us to apply the same model to each metric and avoid bespoke priors on any given metric. One exception is the hyper-prior for $\beta_0$, which we construct as an empirical prior using the mean across all of the data for a given metric. Specifically our model of impact is: 
+
+\begin{align*}
+\beta_0 &\sim \text{Normal}( \mu_{a}, 1) \\
+\beta_1 &\sim \text{Normal}(0,\,1), \\
+\log( \mu_i) &= \beta_0 + \beta_1 x_i\\
+\alpha_j &\sim \mathrm{LogNormal}(\text{Log}(50), 0.75) \quad j\in\{0,1\}\\
+y_i &\sim \mathrm{NegBinom}\!\left(\mu_i,\;\alpha_{x_i}\right), \\
+\end{align*}
+
+Where $\beta_0$ is the average impact of a given article and $\beta_1$ is the effect of industry ties. The over-dispersion parameter, $\alpha$ is set generically and allowed to be distinct for each of the two classes of articles. With this model formulation, the relative impact is simply: $\exp{(\beta_1)}$. We validate this model using posterior predictive distributions across all metrics, and ensuring reasonable visual fit (Fig. \ref{impactPostPredictive}). We additionally show the actual relative mean impact overlaid with the posterior predictive means and 95\% Credible Region (Fig. \ref{empiricalRelativeImpact}). There were no divergent transitions and other sampling summary statistics can be found in tables \ref{tab:altmetricImpact}-\ref{tab:WikipediaImpact}. 
+
+\subsubsection{Negative Binomial Estimation}
+\label{YearsEstimation}
+
+To estimate years of support we leverage a negative binomial distribution, parameterized as the mean ($\mu$) and shape parameter $\alpha$: 
+
+\begin{align}
+\mu &\sim \text{HalfNormal}(0, 5) \\
+\phi &\sim \text{Exponential}(1) \\
+y_i &\sim \text{NegBinomial}\!\left(\mu, \alpha\right)
+\end{align}
+
+We use generic, weakly informative priors for each parameter. There were no divergent transitions and other sampling summary statistics can be found in Table \ref{tab:YearsEstimation}. A posterior predictive distribution can be seen in Figure \ref{ppdAuthorYears}. 
+
+\subsubsection{Binomial Author Norm Regression}
+\label{logisticAuthorNorms}
+Our logistic regression to estimate author disclosure rates with increasing ties to industry is straightforward in form and nearly identical to our model of norms over time in Sec. \ref{stats:normsPapers}, differing only in notation: 
+
+\begin{align*}
+\alpha &\sim \text{Normal}(0, 1) \\
+\beta  &\sim \text{Normal}(0, 1) \\
+\text{logit}(p_i) &= \alpha + \beta\, x_i \\
+K_i &\sim \text{Binomial}\!\left(N_i,\, p_i\right),
+\end{align*}
+
+We use generic, weakly informative priors for $\alpha$ and $\beta$. The sole predictor, $x_i$, indicates the standardized years of support for the $i^{th}$ author. $N_i$ is the number of papers in our corpus which, for a given author met a journal's criteria for disclosing a competing interest. $K_i$ is the number of papers for which that author affirmatively declared competing interests. There were no divergent transitions and other sampling summary statistics can be found in Table \ref{tab:author_disclosure_params}. 
+
+\subsubsection{Paper Count Logistic Regression}
+\label{LogisticRegressionPaperCount}
+Our logistic regression for any disclosable interest tie as a function of papers in corpus is straightforward:
+
+\begin{align*}
+\alpha &\sim \text{Normal}(0, 1) \\
+\beta  &\sim \text{Normal}(0, 1) \\
+\text{logit}(p_i) &= \alpha + \beta\, x_i \\
+Y_i &\sim \text{Bernoulli}\!\left(p_i\right),
+\end{align*}
+
+Here, $x_i$ is the number of papers in corpus. Generic, weakly informative priors are used for $\alpha$ and $\beta$. Presence or absence of disclosable ties is indicated by $Y_i$. There were no divergent transitions and sampling summary statistics can be found in table \ref{tab:author_prolific}.
+
+
+\subsection{Multinomial Estimation}
+\label{MultinomialEstim}
+
+Some of our outcomes are multinomial, such as whether Editors, Authors, Neither or Both are tied to industry. The probability of these categories must sum to one, so we rely on Multinomial estimation with a Dirichlet prior. The Dirichlet distribution can be viewed as a multi-dimensional extension of a Beta distribution and is a natural choice for a Multinomial outcome. We use Jeffrey's prior as more informative distributions might push mass towards an equiprobable distribution. This choice of prior also captures the fact that for the contexts in which we used this, we had truly no idea what to expect. 
+
+\begin{align*}
+p &= (p_1, \ldots, p_K) \\
+p &\sim \text{Dirichlet}\!\left(\tfrac12,\, \ldots,\, \tfrac12\right) \\
+y &\sim \text{Multinomial}\!\left(n,\, p\right),
+\end{align*}
+
+Here $p$ is the probability for a given outcome out of $k$ outcomes (four in the example above). The number of papers in each class $y$, is estimated using $p$ and the total number of papers ($n$). 
+
+
+
+\subsubsection{Hierarchical Binomial Estimation}
+\label{HBE}
+To estimate the abundance of industry-tied papers in each field, we leveraged a hierarchical binomial estimation. Specifically: 
+
+\begin{align}
+    \alpha &\sim \text{Normal}(0,1) \\
+    \beta_{i}  &\sim \text{Normal}(\alpha, 1) \quad i\in\{0,...,5\} \\
+    \text{logit}(p_i) &= \beta_i \\
+    Y_j &\sim \text{Binomial}\!\left(p_i, N_j\right),
+\end{align}
+
+Here, $\alpha$ represents the overall average proportion of papers with ties to industry, and $\beta$ characterizes the deviation from that average per topic. $N_J$ is the number of papers per topic, and $K_j$ is the number of papers with disclosable ties.  
+
+
+
+\newpage
+\section{Supplemental Tables}
+
+\begin{table}[htbp]
+\begin{center}
+\makebox[\textwidth][c]{%
+\begin{tabular}{ l|rr } 
+\hline
+ Type & Unique Authors & Author-Year-Company \\ 
+ \hline
+ Employment & \diMetricsEmploymentauthors{} & \diMetricsEmploymentauthorcompanyyears{} \\ 
+ Funding & \diMetricsFundingauthors{} & \diMetricsFundingauthorcompanyyears{} \\
+ Collaboration & \diMetricsCollaborationauthors{} & \diMetricsCollaborationauthorcompanyyears{} \\
+ \hline 
+\end{tabular}
+}
+\caption{Counts of disclosable interests identified by unique authors per type, as well as the unique author/company/year combinations.}
+\label{ditotals}
+\end{center}
+\end{table}
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\input{artifacts/tables/plot_data_sorted}
+\caption{Identifiability of disclosable interests in published papers. Employment indicates the proportion of papers with industry affiliations among the authorship. Disclosed indicates the rate at which industry ties are indicated in competing interests statements. Identifiable is the proportion for which disclosable interests can be found by reading the pdf, although not necessarily in a competing interests statement. Found indicates the proportion for which we identified a disclosable interest and any indicates any one of the previous categories. }
+\label{tab:paper_discoverability}
+\end{table}
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\input{artifacts/tables/plot_data_affirm_no}
+\caption{As in table \ref{tab:paper_discoverability}, however subset to the \dataProcessingAffirmativenos{} papers which affirmatively declared no competing interest.}
+\label{tab:affirmNoPaperTable}
+\end{table}
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\input{artifacts/tables/ci_types_plot_data}
+\caption{Types of disclosable interests associated with published papers, among papers with at least one disclosable interest. Collaboration, employment, and funding are as described above and must have occured within the relevant journal's time frame for disclosure. Multiple indicates that a paper had multiple types of disclosable interests, among or across authors }
+\label{tab:ci_types_lit}
+\end{table}
+
+
+
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\input{artifacts/tables/ci_types_plot_data}
+\caption{Types of disclosable interests for each paper.}
+\label{tab:ci_by_type}
+\end{table}
+
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/logistic_paper_trend_model_params}
+}
+\caption{Regression coefficients for the Bayesian binomial regression of the rate at which disclosable interests are evidenced as competing interests over time.}
+\label{tab:disclosure_trend_paper}
+\end{table}
+
+
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/relative_paper_impact}
+}
+\caption{Average impact disaggregated papers with and without an identified disclosable interest. Each metric is as calculated by Altmetrics with the exception of Social Media Mentions. For that, we take the sum across several platforms: Weibo, Google+, Facebook, X, Bluesky, Videos (e.g. Youtube), Reddit, Pinterest, and LinkedIn}
+\label{tab:altmetricImpact}
+\end{table}
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/idata_AltmetricModel}
+}
+\caption{Sampling summary for News impact model}
+\label{tab:altmetricSummary}
+\end{table}
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/idata_NewsModel}
+}
+\caption{Sampling summary for News impact model}
+\label{tab:newsImpact}
+\end{table}
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/idata_CitationsModel}
+}
+\caption{Sampling summary for Citations impact model}
+\label{tab:citationsImpact}
+\end{table}
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/idata_PolicyModel}
+}
+\caption{Sampling summary for Policy impact model}
+\label{tab:policyImpact}
+\end{table}
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/idata_SocialMediaModel}
+}
+\caption{Sampling summary for Social Media impact model}
+\label{tab:SMImpact}
+\end{table}
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/idata_WikipediaModel}
+}
+\caption{Sampling summary for Wikipedia impact model}
+\label{tab:WikipediaImpact}
+\end{table}
+
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/fig_2A_plotdata}
+}
+\caption{Identifiability of disclosable interests among authors. Employment indicates the proportion of papers with industry affiliations among the authorship. Disclosed indicates the rate at which industry ties are indicated in competing interests statements. Identifiable is the proportion for which disclosable interests can be found by reading the pdf, although not necessarily in a competing interests statement. Found indicates the proportion for which we identified a disclosable interest and any indicates any one of the previous categories. }
+\label{tab:author_discoverability}
+\end{table}
+
+
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/fig_2B_plotdata}
+}
+\caption{Among authors with competing interests, the percentage that engaged with each of the four firms or multiple firms.}
+\label{tab:author-firms}
+\end{table}
+
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/avg_years_of_support}
+}
+\caption{Parameters for our estimate of company-years of industry support}
+\label{tab:YearsEstimation}
+\end{table}
+
+
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/author_disclosure_prob_model}
+}
+\caption{Regression coefficients for the Bayesian binomial regression of the rate at which authors disclose competing interests as a function of the extent of their ties to industry.}
+\label{tab:author_disclosure_params}
+\end{table}
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/Author_Prolific_prob}
+}
+\caption{Regression coefficients for the Bayesian logistic regression of the probability that authors possess a tie to industry as a function of the number of papers they published in the corpus.}
+\label{tab:author_prolific}
+\end{table}
+
+
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/editor_tie_table_model_params}
+}
+\caption{Regression coefficients for the Bayesian logistic regression of the probability that editors possess a tie to industry as a function of the number of papers they edited in the corpus.}
+\label{tab:editor_params}
+\end{table}
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/editor_ties_percentages}
+}
+\caption{Percentage of publications for which editors, authors, both, or either have ties to industry among papers with identified editors in our corpus.}
+\label{tab:editor_percentages}
+\end{table}
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/editor_coauthor_ties_model_params}
+}
+\caption{Model parameters for a Bayesian Logistic Regression of the probability that an editor handles a paper on which one or more authors are recent co-authors. Here, alpha is the intercept whereas beta is the effect of the editor having ties to industry. p[0] is the probability that an independent editor handles a co-author's manuscript whereas p[2] is the estimated probability for editors with disclosable ties to industry.}
+\label{tab:editor_coauthor_ties_model}
+\end{table}
+
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/TopicModel_Communities}
+}
+\caption{Communities identified, the number of publications, and words associated with that community}
+\label{tab:communities}
+\end{table}
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/Community_COI_Probabilities}
+}
+\caption{Probability of disclosable ties across the five communities, alongside model output}
+\label{tab:communityProbs}
+\end{table}
+
+
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/idata_AltmetricModelCommunity}
+}
+\caption{Sampling summary for overall ALtmetric impact model across communities associated with industry (misinformation sharing) or independence (platform dynamics)}
+\label{tab:altmetricSummaryCommunity}
+\end{table}
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/idata_NewsModelCommunity}
+}
+\caption{Sampling summary for News impact model across communities associated with industry (misinformation sharing) or independence (platform dynamics)}
+\label{tab:newsImpactCommunity}
+\end{table}
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/idata_CitationsModel}
+}
+\caption{Sampling summary for Citations impact model across communities associated with industry (misinformation sharing) or independence (platform dynamics)}
+\label{tab:citationsImpactCommunity}
+\end{table}
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/idata_PolicyModelCommunity}
+}
+\caption{Sampling summary for Policy impact model across communities associated with industry (misinformation sharing) or independence (platform dynamics)}
+\label{tab:policyImpactCommunity}
+\end{table}
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/idata_SocialMediaModelCommunity}
+}
+\caption{Sampling summary for Social Media impact model across communities associated with industry (misinformation sharing) or independence (platform dynamics)}
+\label{tab:SMImpactCommunity}
+\end{table}
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/idata_WikiModelCommunity}
+}
+\caption{Sampling summary for Wikipedia impact model across communities associated with industry (misinformation sharing) or independence (platform dynamics)}
+\label{tab:WikipediaImpactCommunity}
+\end{table}
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/relative_paper_impact_community}
+}
+\caption{Average impact disaggregated papers across the two topics which differed in industry ties. Each metric is reported as calculated by Altmetrics with the exception of Social Media Mentions. For that, we take the sum across several platforms: Weibo, Google+, Facebook, X, Bluesky, Videos (e.g. Youtube), Reddit, Pinterest, and LinkedIn}
+\label{tab:altmetricImpactCommunity}
+\end{table}
+
+\clearpage
+\begin{table}[htbp]
+\centering
+\makebox[\textwidth][c]{%
+\input{artifacts/tables/relative_paper_impact_community_sum}
+}
+\caption{Total impact across the two topics which differed in industry ties. Each metric is reported as calculated by Altmetrics with the exception of Social Media Mentions. For that, we take the sum across several platforms: Weibo, Google+, Facebook, X, Bluesky, Videos (e.g. Youtube), Reddit, Pinterest, and LinkedIn}
+\label{tab:altmetricImpactCommunitySum}
+\end{table}
+
+
+\newpage
+\section{Supplemental Figures}
+
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=1.0\linewidth]{artifacts/figures/Supp_Fig1_AffirmNo_Papers.png}
+    \caption{ Subset analysis among published work which affirmatively declares no competing interests \textbf{A)}Disclosable interests that were either indicated by affiliation (Industry), indicated by in competing interest statements (disclosed), found elsewhere in the manuscript (Identifiable), found through our broader search (found), or any combination of the above (Any). \textbf{B)} Percentage of papers containing at least one of a given type of disclosable interest. }
+    \label{fig:AffirmNo}
+\end{figure}
+
+
+\newpage
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{artifacts/figures/undisclosed_types.png}
+    \caption{ \textbf{A)} Disclosable interest by type among papers lacking competing interests disclosures \textbf{B)} Disclosable interest by type among papers for which no ties to industry can be discerned anywhere in the manuscript. }
+    \label{fig:UndisclosedTypes}
+\end{figure}
+
+
+\clearpage
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=1.0\linewidth]{artifacts/figures/Norms_model.png}
+    \caption{Bayesian Binomial Regression of the probability that a published paper with a disclosable interest lists it as a competing interests. Shaded bands correspond to 50, 75, 89, 95\% credible regions.}
+    \label{norms_papers_disclosure}
+\end{figure}
+
+\clearpage
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{artifacts/figures/suppWordsBias.png}
+    \caption{Top 10 distinct words for the industry-associated topic of misinformation sharing (bottom) and the independent work on platform dynamics (top). }
+    \label{fig:suppWordBias}
+\end{figure}
+
+
+\clearpage
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=1.0\linewidth]{artifacts/figures/ppd_author_years.png}
+    \caption{Posterior predictive distributions for our estimation of mean author-years of support. Shown are the actual and estimated density distributions. Dots indicate real values whereas shaded areas indicate posterior predictive distributions. Levels of opacity in the shading indicate the 50, 75, 89, 94, 97\% credible regions. Note that the artifact at 1-2 years arises form our assumptions about funding/collaboration typically spanning more than a single year}
+    \label{ppdAuthorYears}
+\end{figure}
+
+
+\clearpage
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=1.0\linewidth]{artifacts/figures/PPD_all_metrics.png}
+    \caption{Posterior predictive distributions for all impact outcomes. Shown are the Complementary Cumulative Distribution Functions of the data (Black line) as well as the posterior predictive distributions as red shaded areas. Levels of opacity in the shading indicate the 50, 75, 89, 94, 97\% credible regions. }
+    \label{impactPostPredictive}
+\end{figure}
+
+
+\clearpage
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=1.0\linewidth]{artifacts/figures/IRR_plot_with_data.png}
+    \caption{Relative impact as indicated in the main text, with black dots corresponding to the empirical mean impact to ensure the model is consistent with crude derived metrics from the data.}
+    \label{empiricalRelativeImpact}
+\end{figure}
+
+\clearpage
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=1.0\linewidth]{artifacts/figures/communityppd.png}
+    \caption{Posterior predictive distributions for all impact outcomes in our comparison of topics. Shown are the Complementary Cumulative Distribution Functions of the data (Black line) as well as the posterior predictive distributions as red shaded areas. Levels of opacity in the shading indicate the 50, 75, 89, 94, 97\% credible regions. }
+    \label{impactPostPredictiveCommunity}
+\end{figure}
+
+\clearpage
+
+
+
+
+\printbibliography
+
+\end{document}

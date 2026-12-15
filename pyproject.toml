@@ -1,0 +1,25 @@
+[project]
+name = "iasimple"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = "==3.12.*"
+dependencies = [
+    "arviz>=0.22.0,<1.0",
+    "bertopic>=0.17.4",
+    "black>=25.9.0",
+    "ipykernel>=7.1.0",
+    "jupyter>=1.1.1",
+    "matplotlib>=3.10.7",
+    "nltk>=3.9.2",
+    "numpy>=1.26.4",
+    "nutpie[pymc]>=0.16.11",
+    "openpyxl>=3.1.5",
+    "pandas>=2.3.3",
+    "pathlib>=1.0.1",
+    "pymc>=5.25.1",
+    "scikit-learn>=1.7.2",
+    "seaborn>=0.13.2",
+]
+
+[tool.uv]
+package = false
